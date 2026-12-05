@@ -51,6 +51,11 @@ summary { cursor: pointer; font-weight: 650; }
 #home, #library, #lesson, #knowledge, #films { padding-block: clamp(1.4rem, 4vw, 3.25rem); }
 .film-scene { max-width: 54rem; }
 .film-year { color: var(--muted); font: 1rem system-ui, sans-serif; letter-spacing: normal; }
+.film-cues { padding-inline-start: 1.45rem; }
+.film-cues li + li { margin-top: 1rem; }
+.film-cues p { margin-block: .25rem; }
+.film-scene dt { margin-top: .7rem; }
+.film-scene dd { margin-inline-start: 0; }
 .primary { display: inline-flex; align-items: center; gap: .8rem; text-decoration: none; font-weight: 750; background: var(--accent); color: var(--surface); border-color: transparent; }
 .primary:hover { background: var(--accent-hover); }
 .eyebrow, .kicker { color: var(--muted); font-size: .78rem; font-weight: 750; letter-spacing: .065em; text-transform: uppercase; margin: 0 0 .65rem; }
