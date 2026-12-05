@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - english-fieldnotes-site.zip
+      - 'site/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -29,6 +30,7 @@ jobs:
       - name: Extract and check static build
         run: |
           unzip -q english-fieldnotes-site.zip -d _site
+          cp -R site/. _site/
           test -s _site/index.html
           test -s _site/static/style.css
           test -s _site/static/app.js
