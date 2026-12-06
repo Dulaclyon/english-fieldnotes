@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
     paths:
-      - english-fieldnotes-site.zip
       - 'site/**'
       - .github/workflows/pages.yml
   workflow_dispatch:
@@ -27,19 +26,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Extract and check static build
+      - name: Check public static build
         run: |
-          unzip -q english-fieldnotes-site.zip -d _site
-          cp -R site/. _site/
-          cmp site/index.html _site/index.html
-          cmp site/static/style.css _site/static/style.css
-          cmp site/static/app.js _site/static/app.js
-          test -s _site/index.html
-          test -s _site/static/style.css
-          test -s _site/static/app.js
+          test -s site/index.html
+          test -s site/static/fieldnotes.css
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: site
           name: github-pages-${{ github.run_attempt }}
       - uses: actions/deploy-pages@v5
         id: deployment
