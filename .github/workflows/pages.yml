@@ -31,6 +31,9 @@ jobs:
         run: |
           unzip -q english-fieldnotes-site.zip -d _site
           cp -R site/. _site/
+          cmp site/index.html _site/index.html
+          cmp site/static/style.css _site/static/style.css
+          cmp site/static/app.js _site/static/app.js
           test -s _site/index.html
           test -s _site/static/style.css
           test -s _site/static/app.js
