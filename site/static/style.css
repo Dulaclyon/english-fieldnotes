@@ -49,8 +49,43 @@ summary { cursor: pointer; font-weight: 650; }
 #language { font-size: .875rem; }
 #language[aria-pressed=true], .filter[aria-current] { background: var(--accent); color: var(--surface); }
 #home, #library, #lesson, #knowledge, #films { padding-block: clamp(1.4rem, 4vw, 3.25rem); }
-.film-scene { max-width: 54rem; }
-.film-year { color: var(--muted); font: 1rem system-ui, sans-serif; letter-spacing: normal; }
+.film-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.film-poster {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #232d4d;
+  color: #fff;
+}
+.film-poster img, .film-poster::after { position: absolute; inset: 0; z-index: -1; }
+.film-poster img { width: 100%; height: 100%; object-fit: cover; }
+.film-poster::after {
+  content: "";
+  background: linear-gradient(0deg, #101629 0%, #101629ed 17%, #101629a8 38%, transparent 68%);
+}
+.film-card { aspect-ratio: 2 / 3; text-decoration: none; }
+.film-card:hover .film-card-title { text-decoration: underline; }
+.film-poster-copy { display: grid; gap: .35rem; padding: clamp(1rem, 2.5vw, 1.6rem); }
+.film-card-title { font: 700 clamp(1.25rem, 2.5vw, 1.85rem)/1.12 Georgia, serif; }
+.film-year, .film-topic { margin: 0; color: #f1f3ff; }
+.film-year { font-size: .85rem; }
+.film-topic { font-size: .94rem; }
+.film-scene { max-width: 56rem; margin-inline: auto; }
+.film-back { display: inline-block; color: var(--accent); margin-bottom: .85rem; font-weight: 650; }
+.film-hero { min-height: clamp(14rem, 40vw, 22rem); margin-bottom: 1rem; }
+.film-hero img { object-position: center 35%; }
+.film-hero h2 { max-width: 22ch; }
+@media (max-width: 44rem) {
+  .film-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .film-cues { padding-inline-start: 1.45rem; }
 .film-cues li + li { margin-top: 1rem; }
 .film-cues p { margin-block: .25rem; }

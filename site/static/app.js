@@ -4,6 +4,8 @@ const siteTitle = document.title;
 const library = document.querySelector('#library');
 const knowledge = document.querySelector('#knowledge');
 const films = document.querySelector('#films');
+const filmLibrary = document.querySelector('#film-library');
+const filmScenes = [...films.querySelectorAll('[data-film]')];
 const reader = document.querySelector('#lesson');
 const home = document.querySelector('#home');
 const language = document.querySelector('#language');
@@ -281,7 +283,7 @@ function route() {
   const id = hash.startsWith('#lesson/') ? hash.slice(8) : '';
   const isLesson = templates.has(id);
   const isKnowledge = hash === '#knowledge' || hash.startsWith('#knowledge/');
-  const isFilms = hash === '#films';
+  const isFilms = hash === '#films' || hash.startsWith('#films/');
   const selected = filters.find(link => link.hash === hash);
   const atHome = !hash || hash === '#home';
   reader.hidden = !isLesson;
@@ -307,9 +309,13 @@ function route() {
   reader.replaceChildren();
   document.title = siteTitle;
   if (isFilms) {
-    const heading = document.querySelector('#films-title');
+    const scene = filmScenes.find(film => '#films/' + film.dataset.film === hash);
+    filmLibrary.hidden = Boolean(scene);
+    filmScenes.forEach(film => { film.hidden = film !== scene; });
+    const heading = scene?.querySelector('h2') ?? document.querySelector('#films-title');
     document.title = heading.textContent + ' | ' + siteTitle;
-    heading.focus();
+    heading.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
     return;
   }
   if (isKnowledge) {
