@@ -91,6 +91,11 @@ summary { cursor: pointer; font-weight: 650; }
 .film-cues p { margin-block: .25rem; }
 .film-scene dt { margin-top: .7rem; }
 .film-scene dd { margin-inline-start: 0; }
+.scene-sources { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.scene-beats { padding-inline-start: 1.45rem; }
+.scene-beats > li + li { border-top: 1px solid var(--line); padding-top: .85rem; }
+.scene-beats h4 { margin: 0 0 .35rem; }
+.scene-beats .dialogue { margin-block: .35rem; }
 .primary { display: inline-flex; align-items: center; gap: .8rem; text-decoration: none; font-weight: 750; background: var(--accent); color: var(--surface); border-color: transparent; }
 .primary:hover { background: var(--accent-hover); }
 .eyebrow, .kicker { color: var(--muted); font-size: .78rem; font-weight: 750; letter-spacing: .065em; text-transform: uppercase; margin: 0 0 .65rem; }
